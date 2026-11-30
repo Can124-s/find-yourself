@@ -25,6 +25,10 @@ GameProgress="*res://Scenes/script/progress_state.gd"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[gui]
+
+theme/custom_font="res://assets/fonts/game_text.ttf"
+
 [input]
 
 up={
