@@ -1,0 +1,189 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://Scenes/script/menu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/bg_city.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/bot_ring.png" id="3_bot"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/gear_plate.png" id="4_gear"]
+[ext_resource type="Texture2D" path="res://assets/ui/main_menu/logo.png" id="5_logo"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.945098, 0.976471, 0.968627, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.305882, 0.611765, 0.576471, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_color = Color(0.02, 0.09, 0.08, 0.45)
+shadow_size = 26
+shadow_offset = Vector2(0, 12)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_back"]
+bg_color = Color(0.941176, 0.980392, 0.972549, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.305882, 0.611765, 0.576471, 1)
+corner_radius_top_left = 22
+corner_radius_top_right = 22
+corner_radius_bottom_right = 22
+corner_radius_bottom_left = 22
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Logo" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 602.0
+offset_bottom = 271.0
+mouse_filter = 2
+texture = ExtResource("5_logo")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Mascot" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 767.0
+offset_bottom = 834.0
+pivot_offset = Vector2(383.5, 417)
+mouse_filter = 2
+texture = ExtResource("3_bot")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Gear" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 387.0
+offset_bottom = 339.0
+pivot_offset = Vector2(193.5, 169.5)
+mouse_filter = 2
+texture = ExtResource("4_gear")
+expand_mode = 1
+stretch_mode = 0
+
+[node name="Menu" type="Control" parent="."]
+layout_mode = 0
+offset_right = 278.0
+offset_bottom = 560.0
+
+[node name="BtnStart" type="Button" parent="Menu"]
+layout_mode = 0
+offset_right = 278.0
+offset_bottom = 111.0
+text = "开始游戏"
+
+[node name="BtnContinue" type="Button" parent="Menu"]
+layout_mode = 0
+offset_top = 112.0
+offset_right = 278.0
+offset_bottom = 223.0
+text = "继续游戏"
+
+[node name="BtnLevels" type="Button" parent="Menu"]
+layout_mode = 0
+offset_top = 224.0
+offset_right = 278.0
+offset_bottom = 335.0
+text = "关卡选择"
+
+[node name="BtnSettings" type="Button" parent="Menu"]
+layout_mode = 0
+offset_top = 336.0
+offset_right = 278.0
+offset_bottom = 447.0
+text = "游戏设置"
+
+[node name="BtnQuit" type="Button" parent="Menu"]
+layout_mode = 0
+offset_top = 448.0
+offset_right = 278.0
+offset_bottom = 559.0
+text = "退出游戏"
+
+[node name="LevelSheet" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="LevelSheet"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.031373, 0.109804, 0.101961, 0.62)
+
+[node name="Card" type="Panel" parent="LevelSheet"]
+layout_mode = 0
+offset_right = 760.0
+offset_bottom = 456.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Title" type="Label" parent="LevelSheet/Card"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 36.0
+offset_right = 520.0
+offset_bottom = 110.0
+theme_override_colors/font_color = Color(0.070588, 0.231373, 0.223529, 1)
+theme_override_font_sizes/font_size = 62
+text = "关卡选择"
+
+[node name="Hint" type="Label" parent="LevelSheet/Card"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 112.0
+offset_right = 520.0
+offset_bottom = 150.0
+theme_override_colors/font_color = Color(0.360784, 0.545098, 0.521569, 1)
+theme_override_font_sizes/font_size = 30
+text = "选一关开始"
+
+[node name="Grid" type="GridContainer" parent="LevelSheet/Card"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 164.0
+offset_right = 690.0
+offset_bottom = 330.0
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 18
+columns = 5
+
+[node name="Back" type="Button" parent="LevelSheet/Card"]
+layout_mode = 0
+offset_left = 70.0
+offset_top = 350.0
+offset_right = 310.0
+offset_bottom = 426.0
+theme_override_colors/font_color = Color(0.070588, 0.231373, 0.223529, 1)
+theme_override_colors/font_hover_color = Color(0.070588, 0.231373, 0.223529, 1)
+theme_override_colors/font_pressed_color = Color(0.070588, 0.231373, 0.223529, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_back")
+theme_override_styles/hover = SubResource("StyleBoxFlat_back")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_back")
+text = "返回"

@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/script/settings.gd" id="1_4geyq"]
+
+[node name="Settings" type="Control" unique_id=1103480122]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_4geyq")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1603380454]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.1, 0.12, 0.12, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1396791577]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Box" type="VBoxContainer" parent="Center" unique_id=2013887639]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="@Label@4" type="Label" parent="Center/Box" unique_id=636134638]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "设置"
+horizontal_alignment = 1
+
+[node name="MusicRow" type="HBoxContainer" parent="Center/Box" unique_id=1548411189]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="@Label@5" type="Label" parent="Center/Box/MusicRow" unique_id=719135403]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "背景音乐"
+horizontal_alignment = 2
+
+[node name="MusicSlider" type="HSlider" parent="Center/Box/MusicRow" unique_id=1353603208]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.7
+
+[node name="SfxRow" type="HBoxContainer" parent="Center/Box" unique_id=1387596221]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="@Label@6" type="Label" parent="Center/Box/SfxRow" unique_id=1775209195]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "游戏音效"
+horizontal_alignment = 2
+
+[node name="SfxSlider" type="HSlider" parent="Center/Box/SfxRow" unique_id=1525286402]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[node name="ModeRow" type="HBoxContainer" parent="Center/Box" unique_id=1060411112]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="@Label@7" type="Label" parent="Center/Box/ModeRow" unique_id=618829285]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "窗口模式"
+horizontal_alignment = 2
+
+[node name="WindowMode" type="OptionButton" parent="Center/Box/ModeRow" unique_id=1813385063]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+selected = 0
+item_count = 2
+popup/item_0/text = "窗口"
+popup/item_0/id = 0
+popup/item_1/text = "全屏"
+popup/item_1/id = 1
+
+[node name="Spacer" type="Control" parent="Center/Box" unique_id=668415981]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Center/Box" unique_id=790894950]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "返回"

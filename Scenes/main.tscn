@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/script/main.gd" id="1_jjvhh"]
+[ext_resource type="PackedScene" path="res://Scenes/menu.tscn" id="2_kry3j"]
+[ext_resource type="PackedScene" path="res://Scenes/settings.tscn" id="3_21xkr"]
+[ext_resource type="PackedScene" path="res://Scenes/game.tscn" id="4_6bp64"]
+
+[node name="Main" type="Control" unique_id=96379437]
+layout_mode = 3
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_jjvhh")
+menu_scene = ExtResource("2_kry3j")
+settings_scene = ExtResource("3_21xkr")
+game_scene = ExtResource("4_6bp64")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=2067914425]
+layer = -1
+
+[node name="Background" type="ColorRect" parent="BackgroundLayer" unique_id=2044125394]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.1, 0.12, 0.12, 1)
+
+[node name="ScreenHost" type="Control" parent="." unique_id=2057327998]
+unique_name_in_owner = true
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0

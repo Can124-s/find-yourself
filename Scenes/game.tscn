@@ -1,0 +1,183 @@
+[gd_scene format=3 uid="uid://d1wn3fqq5ta4x"]
+
+[ext_resource type="Script" uid="uid://cqrl8p7an7l51" path="res://Scenes/script/game.gd" id="1_iivbl"]
+[ext_resource type="PackedScene" path="res://Scenes/level.tscn" id="2_7nbq1"]
+[ext_resource type="Texture2D" uid="uid://bwaiin1f1x4xn" path="res://assets/ui/hud/hud_bar.png" id="14_ese38"]
+[ext_resource type="Texture2D" uid="uid://cfidea2pcg6i7" path="res://assets/ui/hud/bar_bottom.png" id="15_oeip8"]
+[ext_resource type="Texture2D" uid="uid://tpjhxdsq0cwr" path="res://assets/ui/hud/key_z.png" id="16_xe308"]
+[ext_resource type="Texture2D" uid="uid://b7ocriup5ivh0" path="res://assets/ui/hud/key_x.png" id="17_d3cha"]
+[ext_resource type="Texture2D" uid="uid://cxo4d1wc5sokp" path="res://assets/ui/hud/key_r.png" id="18_i26dy"]
+[ext_resource type="Texture2D" uid="uid://cw5g86sbsmtiw" path="res://assets/ui/hud/key_esc.png" id="19_lmoi6"]
+
+[node name="Game" type="Control" unique_id=97207547]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iivbl")
+
+[node name="LevelContainer" parent="." unique_id=928658913 instance=ExtResource("2_7nbq1")]
+unique_name_in_owner = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=458521266]
+
+[node name="UIRoot" type="Control" parent="UI" unique_id=1040124426]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Bar" type="TextureRect" parent="UI/UIRoot" unique_id=1178607988]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 685.0
+offset_bottom = 129.0
+mouse_filter = 2
+texture = ExtResource("14_ese38")
+expand_mode = 1
+
+[node name="LevelLabel" type="Label" parent="UI/UIRoot/Bar" unique_id=1242046191]
+unique_name_in_owner = true
+layout_mode = 0
+theme_override_colors/font_color = Color(0.949, 0.976, 0.965, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.09, 0.08, 0.75)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = "关卡 1 / 10"
+vertical_alignment = 1
+
+[node name="MovesLabel" type="Label" parent="UI/UIRoot/Bar" unique_id=1801792369]
+unique_name_in_owner = true
+layout_mode = 0
+theme_override_colors/font_color = Color(0.949, 0.976, 0.965, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.09, 0.08, 0.75)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = "步数 0"
+vertical_alignment = 1
+
+[node name="PushesLabel" type="Label" parent="UI/UIRoot/Bar" unique_id=544620734]
+unique_name_in_owner = true
+layout_mode = 0
+theme_override_colors/font_color = Color(0.949, 0.976, 0.965, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.09, 0.08, 0.75)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = "推动 0"
+vertical_alignment = 1
+
+[node name="BottomBar" type="Control" parent="UI/UIRoot" unique_id=1220357093]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_right = 660.0
+offset_bottom = 118.0
+mouse_filter = 2
+
+[node name="Plate" type="TextureRect" parent="UI/UIRoot/BottomBar" unique_id=2027377160]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("15_oeip8")
+expand_mode = 1
+
+[node name="UndoButton" type="Button" parent="UI/UIRoot/BottomBar" unique_id=194653426]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Key" type="TextureRect" parent="UI/UIRoot/BottomBar/UndoButton" unique_id=462543700]
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("16_xe308")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/UIRoot/BottomBar/UndoButton" unique_id=794455801]
+layout_mode = 0
+theme_override_colors/font_color = Color(0.949, 0.976, 0.965, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.09, 0.08, 0.65)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "撤销"
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="UI/UIRoot/BottomBar" unique_id=1033485111]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Key" type="TextureRect" parent="UI/UIRoot/BottomBar/RestartButton" unique_id=1989326672]
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("18_i26dy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/UIRoot/BottomBar/RestartButton" unique_id=1939056824]
+layout_mode = 0
+theme_override_colors/font_color = Color(0.949, 0.976, 0.965, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.09, 0.08, 0.65)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "重开"
+vertical_alignment = 1
+
+[node name="MenuButton" type="Button" parent="UI/UIRoot/BottomBar" unique_id=1198882064]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_default_cursor_shape = 2
+flat = true
+
+[node name="Key" type="TextureRect" parent="UI/UIRoot/BottomBar/MenuButton" unique_id=932847214]
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("19_lmoi6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/UIRoot/BottomBar/MenuButton" unique_id=148614715]
+layout_mode = 0
+theme_override_colors/font_color = Color(0.949, 0.976, 0.965, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.09, 0.08, 0.65)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "菜单"
+vertical_alignment = 1
+
+[node name="CompleteLabel" type="Label" parent="UI" unique_id=1428866000]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 0.96, 0.78, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 56
+text = "过关！"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="UI_UIRoot_BottomBar_RedoButton#Key" type="TextureRect" parent="." unique_id=174804013]
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("17_d3cha")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="UI_UIRoot_BottomBar_RedoButton#Label" type="Label" parent="." unique_id=726938401]
+layout_mode = 0
+theme_override_colors/font_color = Color(0.949, 0.976, 0.965, 1)
+theme_override_colors/font_shadow_color = Color(0, 0.09, 0.08, 0.65)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "重做"
+vertical_alignment = 1

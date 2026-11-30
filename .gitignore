@@ -1,0 +1,18 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# 导出产物（由 CI 或本地导出生成，不入库）
+build/
+
+# 编辑器 / 系统杂项
+*.log
+debug.log
+.DS_Store
+Thumbs.db
+
+# 设计过程中的临时管线（如需保留可删掉这一行）
+.design/
+
+# 导出的 web 构建缓存
+*.tmp

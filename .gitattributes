@@ -1,0 +1,15 @@
+# Godot 文本资源统一用 LF，避免换行符造成无意义差异
+* text=auto eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.gd text eol=lf
+*.godot text eol=lf
+*.cfg text eol=lf
+
+# 二进制资源
+*.png binary
+*.jpg binary
+*.wav binary
+*.ogg binary
+*.ttf binary
+*.psd binary
