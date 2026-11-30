@@ -294,7 +294,7 @@ func _on_level_completed(index: int, _stats: Dictionary) -> void:
 		_advance_with_fade()
 		return
 	var manager: GameManager = _container.get_manager()
-	var message: String = "齿轮好好吃，我快找回自己了"
+	var message: String = "齿轮好好，我快找回自己了"
 	if manager != null and manager.complete_message.strip_edges() != "":
 		message = manager.complete_message
 	_popup_title.text = "全部通关！"
