@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://bwaiin1f1x4xn" path="res://assets/ui/hud/hud_bar.png" id="14_ese38"]
 [ext_resource type="Texture2D" uid="uid://cfidea2pcg6i7" path="res://assets/ui/hud/bar_bottom.png" id="15_oeip8"]
 [ext_resource type="Texture2D" uid="uid://tpjhxdsq0cwr" path="res://assets/ui/hud/key_z.png" id="16_xe308"]
-[ext_resource type="Texture2D" uid="uid://b7ocriup5ivh0" path="res://assets/ui/hud/key_x.png" id="17_d3cha"]
 [ext_resource type="Texture2D" uid="uid://cxo4d1wc5sokp" path="res://assets/ui/hud/key_r.png" id="18_i26dy"]
 [ext_resource type="Texture2D" uid="uid://cw5g86sbsmtiw" path="res://assets/ui/hud/key_esc.png" id="19_lmoi6"]
 
@@ -165,4 +164,3 @@ theme_override_font_sizes/font_size = 56
 text = "过关！"
 horizontal_alignment = 1
 vertical_alignment = 1
-
