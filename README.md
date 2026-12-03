@@ -109,6 +109,14 @@ pip install fonttools
 # 2) 用 Noto Sans SC 做子集（可参考仓库历史的做法，或直接换用完整字体文件）
 ```
 
+加完文案后可以这样自检（提交前跑一次，或由 CI 自动跑）：
+
+```bash
+godot --headless --path . --script res://tools/check_font_coverage.gd
+```
+
+它会扫描所有 `.tscn` / `.gd` 里的文字，逐个检查字体是否有对应字形，缺字会直接报错并列出来。CI 在导出前会自动执行这一步，缺字会**直接构建失败**，不会把方块字发布出去。
+
 最省事的替代方案：把 `assets/fonts/game_text.ttf` 换成一整套中文 TTF/OTF（约 5–10 MB）并保留同名，就不用再管子集问题。
 
 ## 素材与许可

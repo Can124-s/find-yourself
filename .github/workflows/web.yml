@@ -41,6 +41,9 @@ jobs:
       - name: 导入资源
         run: godot --headless --path . --import || true
 
+      - name: 检查字体覆盖（防止网页版出现方块字）
+        run: godot --headless --path . --script res://tools/check_font_coverage.gd
+
       - name: 导出 Web（关闭线程，适配 GitHub Pages）
         run: |
           set -e
