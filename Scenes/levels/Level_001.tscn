@@ -1,17 +1,17 @@
 [gd_scene format=4]
 
-[ext_resource type="Texture2D" path="res://assets/img/board1.png" id="1_xq8ic"]
-[ext_resource type="Script" path="res://board/script/grid_board.gd" id="2_w7224"]
-[ext_resource type="Script" path="res://board/script/game_manager.gd" id="3_j5cmh"]
-[ext_resource type="PackedScene" path="res://player/player.tscn" id="5_wrqhy"]
-[ext_resource type="Script" path="res://player/script/player.gd" id="6_6q0d3"]
-[ext_resource type="PackedScene" path="res://goal/goal.tscn" id="7_7i3qh"]
-[ext_resource type="Script" path="res://goal/script/goal.gd" id="8_myk8p"]
-[ext_resource type="PackedScene" path="res://box/box.tscn" id="9_ta2wi"]
-[ext_resource type="Script" path="res://box/script/box.gd" id="10_1yxjm"]
+[ext_resource type="Texture2D" path="res://assets/img/board1.png" id="1_xjbya"]
+[ext_resource type="Script" path="res://board/script/grid_board.gd" id="2_bx2rm"]
+[ext_resource type="Script" path="res://board/script/game_manager.gd" id="3_etwad"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="4_l6iln"]
+[ext_resource type="Script" path="res://player/script/player.gd" id="5_1hh88"]
+[ext_resource type="PackedScene" path="res://goal/goal.tscn" id="6_yaiik"]
+[ext_resource type="Script" path="res://goal/script/goal.gd" id="7_w0s5l"]
+[ext_resource type="PackedScene" path="res://box/box.tscn" id="8_284yo"]
+[ext_resource type="Script" path="res://box/script/box.gd" id="9_llt2x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fgha2"]
-texture = ExtResource("1_xq8ic")
+texture = ExtResource("1_xjbya")
 texture_region_size = Vector2i(64, 64)
 0:1/0 = 0
 0:1/0/texture_origin = Vector2i(-32, -32)
@@ -158,29 +158,29 @@ texture_region_size = Vector2i(64, 64)
 tile_size = Vector2i(64, 64)
 sources/0 = SubResource("TileSetAtlasSource_fgha2")
 
-[sub_resource type="Gradient" id="Gradient_afaqe"]
+[sub_resource type="Gradient" id="Gradient_bowfn"]
 offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
 colors = PackedColorArray(0.74, 0.9, 0.85, 0, 0.74, 0.9, 0.85, 0.75, 0.74, 0.9, 0.85, 0.75, 0.74, 0.9, 0.85, 0)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_h5erw"]
-gradient = SubResource("Gradient_afaqe")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d8eys"]
+gradient = SubResource("Gradient_bowfn")
 width = 10
 height = 10
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
 
-[node name="Level01" type="Node2D" unique_id=84959800]
+[node name="Level01" type="Node2D" unique_id=1076490664]
 
-[node name="Ground" type="TileMapLayer" parent="." unique_id=557811519]
-tile_map_data = PackedByteArray("AAAEAAIAAAABAAEAAAAFAAIAAAACAAEAAAAGAAIAAAACAAEAAAAHAAIAAAACAAEAAAAIAAIAAAACAAEAAAAJAAIAAAAHAAEAAAAEAAMAAAABAAYAAAAFAAMAAAACAAMAAAAGAAMAAAACAAMAAAAHAAMAAAACAAMAAAAIAAMAAAACAAMAAAAJAAMAAAAHAAIAAAAEAAQAAAABAAYAAAAFAAQAAAACAAMAAAAGAAQAAAACAAMAAAAHAAQAAAACAAMAAAAIAAQAAAACAAMAAAAJAAQAAAAHAAIAAAAEAAUAAAABAAcAAAAFAAUAAAACAAcAAAAGAAUAAAACAAcAAAAHAAUAAAACAAcAAAAIAAUAAAACAAcAAAAJAAUAAAAHAAcAAAA=")
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1548731644]
+tile_map_data = PackedByteArray("AAAEAAIAAAABAAEAAAAFAAIAAAACAAEAAAAGAAIAAAACAAEAAAAHAAIAAAACAAEAAAAIAAIAAAACAAEAAAAJAAIAAAAHAAEAAAAEAAMAAAABAAYAAAAFAAMAAAACAAMAAAAGAAMAAAACAAMAAAAHAAMAAAACAAMAAAAIAAMAAAACAAMAAAAJAAMAAAAHAAIAAAAEAAQAAAABAAYAAAAFAAQAAAACAAMAAAAGAAQAAAACAAMAAAAHAAQAAAACAAMAAAAIAAQAAAACAAMAAAAJAAQAAAAHAAIAAAAEAAUAAAABAAYAAAAFAAUAAAACAAMAAAAGAAUAAAACAAMAAAAHAAUAAAACAAMAAAAIAAUAAAACAAMAAAAJAAUAAAAHAAIAAAAEAAYAAAABAAcAAAAFAAYAAAACAAcAAAAGAAYAAAACAAcAAAAHAAYAAAACAAcAAAAIAAYAAAACAAcAAAAJAAYAAAAHAAcAAAA=")
 tile_set = SubResource("TileSet_g1dw6")
 
-[node name="Ambience" type="CPUParticles2D" parent="." unique_id=1364787701]
+[node name="Ambience" type="CPUParticles2D" parent="." unique_id=1782923507]
 z_index = -1
-position = Vector2(480, 288)
+position = Vector2(480, 320)
 amount = 42
-texture = SubResource("GradientTexture2D_h5erw")
+texture = SubResource("GradientTexture2D_d8eys")
 lifetime = 7.0
 preprocess = 1.2
 emission_shape = 3
@@ -195,30 +195,41 @@ angular_velocity_max = 18.0
 scale_amount_min = 0.4
 scale_amount_max = 1.7
 color = Color(0.74, 0.9, 0.85, 0.85)
-color_ramp = SubResource("Gradient_afaqe")
+color_ramp = SubResource("Gradient_bowfn")
 
-[node name="GridBoard" type="Node2D" parent="." unique_id=1846463961]
-script = ExtResource("2_w7224")
-playfield_rect = Rect2i(5, 3, 5, 3)
+[node name="GridBoard" type="Node2D" parent="." unique_id=497750261]
+script = ExtResource("2_bx2rm")
+playfield_rect = Rect2i(5, 3, 5, 4)
 
-[node name="GameManager" type="Node" parent="." unique_id=2146581603]
-script = ExtResource("3_j5cmh")
+[node name="GameManager" type="Node" parent="." unique_id=1942724507]
+script = ExtResource("3_etwad")
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=319159657 instance=ExtResource("5_wrqhy")]
+[node name="Player" type="CharacterBody2D" parent="." unique_id=319159657 instance=ExtResource("4_l6iln")]
 z_index = 3
-position = Vector2(480, 352)
-script = ExtResource("6_6q0d3")
+position = Vector2(480, 416)
+script = ExtResource("5_1hh88")
 
-[node name="Goal1" type="Node2D" parent="." unique_id=1726436252 instance=ExtResource("7_7i3qh")]
+[node name="Goal1" type="Node2D" parent="." unique_id=390874073 instance=ExtResource("6_yaiik")]
 z_index = 1
 position = Vector2(480, 224)
-script = ExtResource("8_myk8p")
+script = ExtResource("7_w0s5l")
 
-[node name="Box1" type="CharacterBody2D" parent="." unique_id=283252948 instance=ExtResource("9_ta2wi")]
+[node name="Box1" type="CharacterBody2D" parent="." unique_id=283252948 instance=ExtResource("8_284yo")]
 z_index = 2
-position = Vector2(480, 288)
+position = Vector2(480, 352)
 collision_layer = 2
-script = ExtResource("10_1yxjm")
+script = ExtResource("9_llt2x")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1290321754]
-position = Vector2(480, 288)
+[node name="Camera2D" type="Camera2D" parent="." unique_id=900054672]
+position = Vector2(480, 320)
+
+[node name="Box2" type="CharacterBody2D" parent="." unique_id=1597423027 instance=ExtResource("8_284yo")]
+z_index = 2
+position = Vector2(352, 352)
+collision_layer = 2
+script = ExtResource("9_llt2x")
+
+[node name="Goal2" type="Node2D" parent="." unique_id=1391536225 instance=ExtResource("6_yaiik")]
+z_index = 1
+position = Vector2(352, 224)
+script = ExtResource("7_w0s5l")

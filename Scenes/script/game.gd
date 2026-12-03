@@ -110,8 +110,9 @@ func _layout_hint(k: float) -> void:
 
 
 ## 进入某一关时决定要不要播引导。
-## 按"引导进度"触发（不依赖从第 1 关开始），所以从"继续游戏"直接进第 5 关也能看到。
-## 顺序：教移动 → 教目标 → 教撤销 → 讲过关条件；每条只出现一次，之后不再打扰。
+## 三步操作教学**全部在第 1 关完成**（第 1 关是两箱小关，够长）：
+##   1) 教移动 → 2) 教目标（带高亮）→ 3) 教撤销/重开 + 讲过关条件。
+## 之后不再打扰；跳过第 1 关（继续游戏）时只给一句通用提示。
 func _tutorial_on_level_loaded(index: int) -> void:
 	_tutorial_stage = GameProgress.tutorial_stage
 	_tutorial_active = false
@@ -119,25 +120,21 @@ func _tutorial_on_level_loaded(index: int) -> void:
 	if _hint != null:
 		_hint.hide_hint()
 
-	match _tutorial_stage:
-		0:
-			_tutorial_active = true
-			_show_tutorial_stage(0)
-		1:
-			_tutorial_active = true
-			_show_tutorial_stage(1)
-		2:
-			_show_tutorial_stage(2)
-			_set_tutorial_stage(3)
-		3:
-			_show_tutorial_stage(3)
-			_set_tutorial_stage(4)
-
-	# 第一次遇到障碍块（第 4 关）：如果当前没在显示别的提示，补一句
-	if index == 3 and not GameProgress.obstacle_hint_shown:
-		GameProgress.mark_obstacle_hint_shown()
-		if _hint != null and not _hint.is_showing():
+	# 已经教完：只在第一次遇到障碍块（第 4 关）补一句
+	if _tutorial_stage >= 4:
+		if index == 3 and not GameProgress.obstacle_hint_shown:
+			GameProgress.mark_obstacle_hint_shown()
 			_hint.show_hint("石块会挡住去路，绕开它再推箱子", 4.0)
+		return
+
+	# 没从第 1 关开始（继续游戏）：给一句通用提示，不改变教学进度
+	if index != 0:
+		_hint.show_hint("把齿轮箱推到虚线圆圈上　·　Z 撤销　R 重开", 4.5)
+		return
+
+	# 第 1 关：继续没做完的教学
+	_tutorial_active = true
+	_show_tutorial_stage(_tutorial_stage)
 
 
 ## 显示第 [param stage] 步引导。
@@ -149,15 +146,14 @@ func _show_tutorial_stage(stage: int) -> void:
 			_hint.show_hint("把齿轮箱推到虚线圆圈上")
 			_set_goals_highlight(true)
 		2:
-			_hint.show_hint("推错了别急：按 Z 撤销，按 R 重开本关", 5.0)
-		3:
-			_hint.show_hint("把所有齿轮箱推上圆圈就过关", 4.0)
+			_hint.show_hint("按 Z 撤销、R 重开；把两个箱子都推上圆圈就过关", 6.0)
+			_set_goals_highlight(true)
 		_:
 			_hint.hide_hint()
 			_set_goals_highlight(false)
 
 
-## 记录引导进度（只记录、不负责显示）。
+## 记录引导进度（写进存档，只增不减）。
 func _set_tutorial_stage(stage: int) -> void:
 	_tutorial_stage = clampi(stage, 0, 4)
 	GameProgress.set_tutorial_stage(_tutorial_stage)
@@ -178,21 +174,26 @@ func _set_goals_highlight(enabled: bool) -> void:
 
 ## 玩家走了一步：从"教移动"进到"教目标"。
 func _on_board_move(_record: MoveRecord) -> void:
-	if not _tutorial_active or _tutorial_stage != 0:
+	if not _tutorial_active:
 		return
-	_set_tutorial_stage(1)
-	_show_tutorial_stage(1)
+	if _tutorial_stage == 0:
+		_set_tutorial_stage(1)
+		_show_tutorial_stage(1)
+		return
+	# 下一步由"箱子落位"驱动
 
 
-## 有箱子落位到目标点：第一关的引导到此完成。
+## 有箱子落位到目标点：第 1 个 → 教撤销；第 2 个 → 教学结束。
 func _on_goal_state_changed(_goal: GridGoal, occupied: bool) -> void:
-	if not occupied or _tutorial_stage >= 2:
+	if not occupied:
 		return
-	_set_tutorial_stage(2)
-	_tutorial_active = false
-	_set_goals_highlight(false)
-	if _hint != null:
-		_hint.hide_hint()
+	if _tutorial_stage == 1:
+		_set_tutorial_stage(2)
+		_show_tutorial_stage(2)
+	elif _tutorial_stage == 2:
+		_set_tutorial_stage(4)
+		_tutorial_active = false
+		_set_goals_highlight(false)
 
 
 # ---------------------------------------------------------------------------
@@ -417,8 +418,9 @@ func _on_stats_changed(stats: Dictionary) -> void:
 
 func _on_level_completed(index: int, _stats: Dictionary) -> void:
 	# 通关时收起引导提示；如果第一关是"一推就过"，引导也直接推进到下一步
-	if _tutorial_stage < 2:
-		_set_tutorial_stage(2)
+	if _tutorial_stage < 4:
+		_set_tutorial_stage(4)
+		_tutorial_active = false
 	if _hint != null:
 		_hint.hide_hint()
 	_tutorial_active = false
