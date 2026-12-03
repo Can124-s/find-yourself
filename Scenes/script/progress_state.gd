@@ -14,9 +14,11 @@ const CONFIG_PATH := "user://progress.cfg"
 var cleared: int = 0
 
 ## 新手引导进度：0 未开始 / 1 已会移动 / 2 已会推箱 / 3 已会撤销 / 4 全部完成。
+## 注意：这个只存在内存里，**不写进存档** —— 每次启动游戏都会重新播一遍引导，
+## 同一局里不会重复打扰。
 var tutorial_stage: int = 0
 
-## 是否已经看过"障碍块挡路"的提示。
+## 是否已经看过"障碍块挡路"的提示（同样只在本次运行内有效）。
 var obstacle_hint_shown: bool = false
 
 
@@ -50,7 +52,6 @@ func set_tutorial_stage(stage: int) -> void:
 	if next <= tutorial_stage:
 		return
 	tutorial_stage = next
-	save_progress.call_deferred()
 
 
 ## 标记"障碍块提示已看过"。
@@ -58,7 +59,6 @@ func mark_obstacle_hint_shown() -> void:
 	if obstacle_hint_shown:
 		return
 	obstacle_hint_shown = true
-	save_progress.call_deferred()
 
 
 ## 清空进度（以后做"重新开始"可以用）。
@@ -73,8 +73,6 @@ func reset_progress() -> void:
 func save_progress() -> void:
 	var config := ConfigFile.new()
 	config.set_value("progress", "cleared", cleared)
-	config.set_value("tutorial", "stage", tutorial_stage)
-	config.set_value("tutorial", "obstacle_hint", obstacle_hint_shown)
 	config.save(CONFIG_PATH)
 
 
@@ -83,5 +81,6 @@ func load_progress() -> void:
 	if config.load(CONFIG_PATH) != OK:
 		return
 	cleared = maxi(0, int(config.get_value("progress", "cleared", 0)))
-	tutorial_stage = clampi(int(config.get_value("tutorial", "stage", 0)), 0, 4)
-	obstacle_hint_shown = bool(config.get_value("tutorial", "obstacle_hint", false))
+	# 引导进度不读存档：每次启动都从"没看过"开始
+	tutorial_stage = 0
+	obstacle_hint_shown = false
