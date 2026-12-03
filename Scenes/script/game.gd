@@ -72,6 +72,17 @@ func start(level_index: int) -> void:
 #  HUD 布局
 # ---------------------------------------------------------------------------
 
+## Esc（menu 动作）：收起弹窗 → 返回主菜单。
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event.is_action_pressed("menu") or event.is_action_pressed("ui_cancel")):
+		return
+	if _popup != null and _popup.visible:
+		_skip_popup()
+	else:
+		back_to_menu.emit()
+	get_viewport().set_input_as_handled()
+
+
 ## 掉帧探测：单帧超过 40ms 就打一行日志（定位卡顿用）。
 func _process(_delta: float) -> void:
 	var ms: float = _delta * 1000.0

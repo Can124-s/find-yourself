@@ -200,6 +200,13 @@ func _on_tutorial_pressed() -> void:
 				_tutorial_button.text = "重看新手引导")
 
 
+## Esc / menu 动作：等同于点「返回」。
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("menu") or event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_on_back()
+
+
 func _on_back() -> void:
 	AppSettings.save_settings()
 	back_requested.emit()
