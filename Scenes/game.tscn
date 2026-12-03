@@ -166,18 +166,3 @@ text = "过关！"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="UI_UIRoot_BottomBar_RedoButton#Key" type="TextureRect" parent="." unique_id=174804013]
-layout_mode = 0
-mouse_filter = 2
-texture = ExtResource("17_d3cha")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="UI_UIRoot_BottomBar_RedoButton#Label" type="Label" parent="." unique_id=726938401]
-layout_mode = 0
-theme_override_colors/font_color = Color(0.949, 0.976, 0.965, 1)
-theme_override_colors/font_shadow_color = Color(0, 0.09, 0.08, 0.65)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-text = "重做"
-vertical_alignment = 1

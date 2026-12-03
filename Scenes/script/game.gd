@@ -110,8 +110,8 @@ func _layout_hint(k: float) -> void:
 
 
 ## 进入某一关时决定要不要播引导。
-## 引导跨前几关完成：第 1 关教移动与目标，第 2 关教撤销，第 3 关讲过关条件，
-## 第 4 关讲障碍块。每一条只出现一次，之后不再打扰。
+## 按"引导进度"触发（不依赖从第 1 关开始），所以从"继续游戏"直接进第 5 关也能看到。
+## 顺序：教移动 → 教目标 → 教撤销 → 讲过关条件；每条只出现一次，之后不再打扰。
 func _tutorial_on_level_loaded(index: int) -> void:
 	_tutorial_stage = GameProgress.tutorial_stage
 	_tutorial_active = false
@@ -119,32 +119,25 @@ func _tutorial_on_level_loaded(index: int) -> void:
 	if _hint != null:
 		_hint.hide_hint()
 
-	# 第 1 关：教移动 → 教"把箱子推到圆圈上"
-	if index == 0:
-		if _tutorial_stage == 0:
+	match _tutorial_stage:
+		0:
 			_tutorial_active = true
 			_show_tutorial_stage(0)
-		elif _tutorial_stage == 1:
+		1:
 			_tutorial_active = true
 			_show_tutorial_stage(1)
-		return
+		2:
+			_show_tutorial_stage(2)
+			_set_tutorial_stage(3)
+		3:
+			_show_tutorial_stage(3)
+			_set_tutorial_stage(4)
 
-	# 第 2 关：教撤销 / 重开（停留 5 秒后自动消失）
-	if index == 1 and _tutorial_stage == 2:
-		_hint.show_hint("推错了别急：按 Z 撤销，按 R 重开本关", 5.0)
-		_set_tutorial_stage(3)
-		return
-
-	# 第 3 关：说明过关条件
-	if index == 2 and _tutorial_stage == 3:
-		_hint.show_hint("把所有齿轮箱推上圆圈就过关", 4.0)
-		_set_tutorial_stage(4)
-		return
-
-	# 第 4 关：第一次遇到障碍块
+	# 第一次遇到障碍块（第 4 关）：如果当前没在显示别的提示，补一句
 	if index == 3 and not GameProgress.obstacle_hint_shown:
 		GameProgress.mark_obstacle_hint_shown()
-		_hint.show_hint("石块会挡住去路，绕开它再推箱子", 4.0)
+		if _hint != null and not _hint.is_showing():
+			_hint.show_hint("石块会挡住去路，绕开它再推箱子", 4.0)
 
 
 ## 显示第 [param stage] 步引导。
