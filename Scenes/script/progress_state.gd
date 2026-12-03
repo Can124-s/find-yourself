@@ -1,8 +1,10 @@
 extends Node
 ## 关卡进度（自动加载单例，名字 `GameProgress`）。
 ##
-## 只记一件事：**已经通关了几关**（0 ~ 10）。
-## "继续游戏"就从 `cleared` 这一关接着玩；还没通关过任何一关时，继续按钮是灰的。
+## 记两件事：
+## 1. **已经通关了几关**（0 ~ 10）—— "继续游戏"从 `cleared` 这一关接着玩；
+## 2. **新手引导进行到第几步**（0 ~ 4）以及"障碍块提示是否看过"——
+##    引导只在第一次玩的时候出现，看过就不再打扰。
 
 signal changed
 
@@ -10,6 +12,12 @@ const CONFIG_PATH := "user://progress.cfg"
 
 ## 已通关的关卡数量（0 表示还没通关过任何一关）。
 var cleared: int = 0
+
+## 新手引导进度：0 未开始 / 1 已会移动 / 2 已会推箱 / 3 已会撤销 / 4 全部完成。
+var tutorial_stage: int = 0
+
+## 是否已经看过"障碍块挡路"的提示。
+var obstacle_hint_shown: bool = false
 
 
 func _ready() -> void:
@@ -36,9 +44,28 @@ func record_cleared(level_index: int) -> void:
 	changed.emit()
 
 
+## 记录新手引导进度（只增不减）。
+func set_tutorial_stage(stage: int) -> void:
+	var next: int = clampi(stage, 0, 4)
+	if next <= tutorial_stage:
+		return
+	tutorial_stage = next
+	save_progress.call_deferred()
+
+
+## 标记"障碍块提示已看过"。
+func mark_obstacle_hint_shown() -> void:
+	if obstacle_hint_shown:
+		return
+	obstacle_hint_shown = true
+	save_progress.call_deferred()
+
+
 ## 清空进度（以后做"重新开始"可以用）。
 func reset_progress() -> void:
 	cleared = 0
+	tutorial_stage = 0
+	obstacle_hint_shown = false
 	save_progress()
 	changed.emit()
 
@@ -46,6 +73,8 @@ func reset_progress() -> void:
 func save_progress() -> void:
 	var config := ConfigFile.new()
 	config.set_value("progress", "cleared", cleared)
+	config.set_value("tutorial", "stage", tutorial_stage)
+	config.set_value("tutorial", "obstacle_hint", obstacle_hint_shown)
 	config.save(CONFIG_PATH)
 
 
@@ -54,3 +83,5 @@ func load_progress() -> void:
 	if config.load(CONFIG_PATH) != OK:
 		return
 	cleared = maxi(0, int(config.get_value("progress", "cleared", 0)))
+	tutorial_stage = clampi(int(config.get_value("tutorial", "stage", 0)), 0, 4)
+	obstacle_hint_shown = bool(config.get_value("tutorial", "obstacle_hint", false))

@@ -33,6 +33,15 @@ var _popup_message: Label
 var _popup_close: Button
 var _fade_rect: ColorRect
 
+## 新手引导提示条（代码创建）。
+var _hint: TutorialHint
+## 引导进度（0 未开始 / 1 会移动 / 2 会推箱 / 3 会撤销 / 4 完成）。
+var _tutorial_stage: int = 0
+## 引导是否正在本关进行（只有第一关会进行）。
+var _tutorial_active: bool = false
+## 是否正在高亮目标点。
+var _goals_highlighted: bool = false
+
 
 func _ready() -> void:
 	_container.level_loaded.connect(_on_level_loaded)
@@ -46,6 +55,7 @@ func _ready() -> void:
 
 	_complete_label.visible = false
 	_build_popup()
+	_build_hint()
 	_container.advance_delay = 2.2
 	_build_fade()
 	resized.connect(_layout_hud)
@@ -74,6 +84,122 @@ func _layout_hud() -> void:
 	_layout_top_bar(k)
 	_layout_bottom_bar(k)
 	_layout_popup(k)
+	_layout_hint(k)
+
+
+# ---------------------------------------------------------------------------
+#  新手引导
+# ---------------------------------------------------------------------------
+
+func _build_hint() -> void:
+	_hint = TutorialHint.new()
+	_hint.name = "TutorialHint"
+	$UI.add_child(_hint)
+
+
+## 提示条放在左下角（棋盘下方、底部操作栏左边），不会挡住棋盘。
+func _layout_hint(k: float) -> void:
+	if _hint == null:
+		return
+	var hint_h: float = 54.0 * k
+	var hint_w: float = minf(size.x * 0.44, 620.0 * k)
+	var rect := Rect2(
+		Vector2(16.0 * k, size.y - hint_h - 22.0 * k),
+		Vector2(hint_w, hint_h))
+	_hint.set_frame(rect, maxi(12, int(round(24.0 * k))))
+
+
+## 进入某一关时决定要不要播引导。
+## 引导跨前几关完成：第 1 关教移动与目标，第 2 关教撤销，第 3 关讲过关条件，
+## 第 4 关讲障碍块。每一条只出现一次，之后不再打扰。
+func _tutorial_on_level_loaded(index: int) -> void:
+	_tutorial_stage = GameProgress.tutorial_stage
+	_tutorial_active = false
+	_set_goals_highlight(false)
+	if _hint != null:
+		_hint.hide_hint()
+
+	# 第 1 关：教移动 → 教"把箱子推到圆圈上"
+	if index == 0:
+		if _tutorial_stage == 0:
+			_tutorial_active = true
+			_show_tutorial_stage(0)
+		elif _tutorial_stage == 1:
+			_tutorial_active = true
+			_show_tutorial_stage(1)
+		return
+
+	# 第 2 关：教撤销 / 重开（停留 5 秒后自动消失）
+	if index == 1 and _tutorial_stage == 2:
+		_hint.show_hint("推错了别急：按 Z 撤销，按 R 重开本关", 5.0)
+		_set_tutorial_stage(3)
+		return
+
+	# 第 3 关：说明过关条件
+	if index == 2 and _tutorial_stage == 3:
+		_hint.show_hint("把所有齿轮箱推上圆圈就过关", 4.0)
+		_set_tutorial_stage(4)
+		return
+
+	# 第 4 关：第一次遇到障碍块
+	if index == 3 and not GameProgress.obstacle_hint_shown:
+		GameProgress.mark_obstacle_hint_shown()
+		_hint.show_hint("石块会挡住去路，绕开它再推箱子", 4.0)
+
+
+## 显示第 [param stage] 步引导。
+func _show_tutorial_stage(stage: int) -> void:
+	match stage:
+		0:
+			_hint.show_hint("用 WASD 或方向键移动机器人")
+		1:
+			_hint.show_hint("把齿轮箱推到虚线圆圈上")
+			_set_goals_highlight(true)
+		2:
+			_hint.show_hint("推错了别急：按 Z 撤销，按 R 重开本关", 5.0)
+		3:
+			_hint.show_hint("把所有齿轮箱推上圆圈就过关", 4.0)
+		_:
+			_hint.hide_hint()
+			_set_goals_highlight(false)
+
+
+## 记录引导进度（只记录、不负责显示）。
+func _set_tutorial_stage(stage: int) -> void:
+	_tutorial_stage = clampi(stage, 0, 4)
+	GameProgress.set_tutorial_stage(_tutorial_stage)
+
+
+## 打开/关闭目标点呼吸高亮。
+func _set_goals_highlight(enabled: bool) -> void:
+	if _goals_highlighted == enabled:
+		return
+	_goals_highlighted = enabled
+	var board: GridBoard = _container.get_board()
+	if board == null:
+		return
+	for goal: GridGoal in board.get_goals():
+		if is_instance_valid(goal):
+			goal.set_highlight(enabled)
+
+
+## 玩家走了一步：从"教移动"进到"教目标"。
+func _on_board_move(_record: MoveRecord) -> void:
+	if not _tutorial_active or _tutorial_stage != 0:
+		return
+	_set_tutorial_stage(1)
+	_show_tutorial_stage(1)
+
+
+## 有箱子落位到目标点：第一关的引导到此完成。
+func _on_goal_state_changed(_goal: GridGoal, occupied: bool) -> void:
+	if not occupied or _tutorial_stage >= 2:
+		return
+	_set_tutorial_stage(2)
+	_tutorial_active = false
+	_set_goals_highlight(false)
+	if _hint != null:
+		_hint.hide_hint()
 
 
 # ---------------------------------------------------------------------------
@@ -280,6 +406,16 @@ func _on_level_loaded(index: int, total: int) -> void:
 	_level_label.text = "关卡 %d / %d" % [index + 1, total]
 	_complete_label.visible = false
 
+	# 接上新关卡的棋盘信号（每关棋盘是新实例，所以要重新连）
+	var board: GridBoard = _container.get_board()
+	if board != null:
+		if not board.move_committed.is_connected(_on_board_move):
+			board.move_committed.connect(_on_board_move)
+		if not board.goal_state_changed.is_connected(_on_goal_state_changed):
+			board.goal_state_changed.connect(_on_goal_state_changed)
+
+	_tutorial_on_level_loaded(index)
+
 
 func _on_stats_changed(stats: Dictionary) -> void:
 	_moves_label.text = "步数 %d" % int(stats.get("moves", 0))
@@ -287,6 +423,14 @@ func _on_stats_changed(stats: Dictionary) -> void:
 
 
 func _on_level_completed(index: int, _stats: Dictionary) -> void:
+	# 通关时收起引导提示；如果第一关是"一推就过"，引导也直接推进到下一步
+	if _tutorial_stage < 2:
+		_set_tutorial_stage(2)
+	if _hint != null:
+		_hint.hide_hint()
+	_tutorial_active = false
+	_set_goals_highlight(false)
+
 	# 只有最后一关才弹窗；其它关卡只负责自动进入下一关
 	var is_last: bool = index >= _container.get_level_count() - 1
 	if not is_last:

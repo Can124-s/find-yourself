@@ -33,6 +33,10 @@ var is_occupied: bool = false
 var _cell_size: float = 64.0
 ## 脉冲动画。
 var _pulse_tween: Tween = null
+## 目标指引的呼吸动画（新手引导用）。
+var _highlight_tween: Tween = null
+## 当前是否在"指引高亮"状态。
+var _highlighting: bool = false
 
 
 ## 由 Board 在初始化时调用：写入格子、世界坐标与格子尺寸。
@@ -48,10 +52,37 @@ func set_occupied(value: bool, animated: bool = true) -> void:
 	if is_occupied == value:
 		return
 	is_occupied = value
+	if value and _highlighting:
+		set_highlight(false)      # 被占用了就不用再指引了
 	queue_redraw()
 	if animated:
 		_play_pulse()
 	occupied_changed.emit(value)
+
+
+## 目标指引：让还没被占用的目标点"呼吸"闪烁，告诉玩家"往这里推"。
+## 由 GameEditor 的新手引导控制开启/关闭，不影响箱子落上去时的脉冲。
+func set_highlight(enabled: bool) -> void:
+	if _highlighting == enabled:
+		return
+	_highlighting = enabled
+	if _highlight_tween != null and _highlight_tween.is_valid():
+		_highlight_tween.kill()
+	_highlight_tween = null
+	scale = Vector2.ONE
+	modulate = Color(1, 1, 1, 1)
+	if not enabled:
+		return
+	_highlight_tween = create_tween().set_loops()
+	_highlight_tween.tween_property(self, "scale", Vector2.ONE * 1.12, 0.6).set_trans(Tween.TRANS_SINE)
+	_highlight_tween.parallel().tween_property(self, "modulate:a", 0.55, 0.6)
+	_highlight_tween.tween_property(self, "scale", Vector2.ONE, 0.6).set_trans(Tween.TRANS_SINE)
+	_highlight_tween.parallel().tween_property(self, "modulate:a", 1.0, 0.6)
+
+
+## 当前是否正在被指引高亮。
+func is_highlighting() -> bool:
+	return _highlighting
 
 
 func _draw() -> void:
