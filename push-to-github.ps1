@@ -94,6 +94,9 @@ try {
     Write-Host "  2) https://github.com/$web/actions         → 等构建跑完（2-3 分钟）"
     Write-Host "  在线试玩：https://$($parts[0]).github.io/$($parts[1])/"
     Write-Host ""
+    Write-Host "正在打开构建页面（看进度用）……" -ForegroundColor Cyan
+    try { Start-Process "https://github.com/$web/actions" } catch { }
+    try { Start-Sleep -Seconds 1; Start-Process "https://$($parts[0]).github.io/$($parts[1])/" } catch { }
     Read-Host '按回车退出'
 }
 catch {
