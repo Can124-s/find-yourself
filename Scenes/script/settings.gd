@@ -11,6 +11,8 @@ const INK := Color(0.055, 0.212, 0.200, 1.0)        # 深墨绿（文字）
 const INK_SOFT := Color(0.169, 0.361, 0.341, 1.0)   # 次要文字
 
 var _card: TextureRect
+## 设置里的「重看新手引导」按钮。
+var _tutorial_button: Button
 var _content: VBoxContainer
 
 
@@ -30,6 +32,7 @@ func _ready() -> void:
 	mode.selected = 1 if AppSettings.fullscreen else 0
 	mode.item_selected.connect(func(index: int) -> void: AppSettings.set_fullscreen(index == 1))
 
+	_tutorial_button = _build_tutorial_button()
 	%BackButton.pressed.connect(_on_back)
 	_layout()
 
@@ -105,7 +108,7 @@ func _layout() -> void:
 	var need: Vector2 = box.size if box.size.x > 10.0 else box.get_combined_minimum_size()
 	# 卡片按内容大小 + 留白，并限制不超过屏幕的 80%/84%
 	var card_w: float = clampf(need.x + 200.0 * k, 480.0 * k, size.x * 0.60)
-	var card_h: float = clampf(need.y + 200.0 * k, 310.0 * k, size.y * 0.66)
+	var card_h: float = clampf(need.y + 210.0 * k, 330.0 * k, size.y * 0.70)
 	_card.size = Vector2(card_w, card_h)
 	_card.position = (size - _card.size) * 0.5
 
@@ -152,6 +155,49 @@ func _chip(fill: Color, border: Color, width: int, radius: int) -> StyleBoxFlat:
 	box.content_margin_top = 8
 	box.content_margin_bottom = 8
 	return box
+
+
+## 在「窗口模式」和「返回」之间插入一个次要按钮：重看新手引导。
+func _build_tutorial_button() -> Button:
+	var box: VBoxContainer = _content_box() as VBoxContainer
+	if box == null:
+		return null
+	var button := Button.new()
+	button.name = "TutorialButton"
+	button.text = "重看新手引导"
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.add_theme_color_override("font_color", INK_SOFT)
+	button.add_theme_color_override("font_hover_color", INK)
+	button.add_theme_font_size_override("font_size", 18)
+	for state in ["normal", "hover", "pressed"]:
+		var fill := Color(0.0, 0.0, 0.0, 0.0) if state == "normal" else (
+			Color(0.36, 0.62, 0.58, 0.22) if state == "hover" else Color(0.36, 0.62, 0.58, 0.35))
+		button.add_theme_stylebox_override(state, _chip(fill, Color(0.36, 0.62, 0.58, 0.75), 2, 14))
+	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	button.pressed.connect(_on_tutorial_pressed)
+
+	# 插到 Spacer 之前（也就是"返回"按钮上方）
+	box.add_child(button)
+	var spacer_index: int = box.get_child_count() - 1
+	for i in box.get_child_count():
+		var child := box.get_child(i)
+		if child.name == "Spacer":
+			spacer_index = i
+			break
+	box.move_child(button, spacer_index)
+	return button
+
+
+func _on_tutorial_pressed() -> void:
+	GameProgress.reset_tutorial()
+	if _tutorial_button != null:
+		_tutorial_button.text = "已重置，下次进关会重新播放"
+		var tw := create_tween()
+		tw.tween_interval(2.2)
+		tw.tween_callback(func() -> void:
+			if _tutorial_button != null:
+				_tutorial_button.text = "重看新手引导")
 
 
 func _on_back() -> void:
